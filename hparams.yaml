@@ -1,0 +1,68 @@
+# ============================================================================
+# TỆP CẤU HÌNH SIÊU THAM SỐ (HPARAMS) CHO ĐỒ ÁN NHẬN DIỆN 5 NGÔN NGỮ
+# Mô hình lõi: ECAPA-TDNN
+# ============================================================================
+
+# 1. KHAI BÁO CÁC BIẾN CƠ BẢN VÀ ĐƯỜNG DẪN
+seed: 1234
+output_folder: !ref ./results/lang_id_5_langs/${seed}
+save_folder: !ref <output_folder>/save
+
+# Chỉ định đường dẫn tới 3 tệp CSV bạn vừa tạo ở Tuần 3
+train_annotation: ./train.csv
+valid_annotation: ./dev.csv
+test_annotation: ./test.csv
+
+# 2. CẤU HÌNH HUẤN LUYỆN (TRAINING HYPERPARAMETERS)
+number_of_epochs: 35
+batch_size: 32
+lr: 0.001
+# Khai báo chính xác số lượng ngôn ngữ đồ án yêu cầu (Anh, Nhật, Hàn, Việt, Trung)
+out_n_neurons: 5
+
+# 3. TIỀN XỬ LÝ DỮ LIỆU & TRÍCH XUẤT ĐẶC TRƯNG ON-THE-FLY
+# SpeechBrain sẽ tự động tính toán 80 dải Mel-filterbanks trực tiếp từ âm thanh
+compute_features: !new:speechbrain.lobes.features.Fbank
+    n_mels: 80
+
+# Kỹ thuật Tăng cường dữ liệu (Data Augmentation) để giúp mô hình chịu nhiễu tốt
+# Bao gồm thêm nhiễu môi trường (EnvCorrupt) và che khuất phổ (SpecAugment)
+augmentation: !new:speechbrain.augment.freq_domain.SpectrogramDrop
+    replace: "zeros"
+    drop_length_low: 10
+    drop_length_high: 20
+
+# 4. KHAI BÁO KIẾN TRÚC MÔ HÌNH LÕI (ECAPA-TDNN)
+embedding_model: !new:speechbrain.lobes.models.ECAPA_TDNN.ECAPA_TDNN
+    input_size: 80
+    attention_channels: 128
+    lin_neurons: 192
+
+# 5. BỘ PHÂN LOẠI (CLASSIFIER) CHO 5 NGÔN NGỮ
+# Ánh xạ vector đặc trưng 192 chiều từ ECAPA-TDNN thành 5 mức xác suất
+classifier: !new:speechbrain.lobes.models.Xvector.Classifier
+    input_shape: [null, null, 192]
+    activation: !name:torch.nn.LeakyReLU
+    lin_blocks: 1
+    lin_neurons: 512
+    out_neurons: !ref <out_n_neurons>
+
+# 6. HÀM MẤT MÁT VÀ TỐI ƯU HOÁ (LOSS & OPTIMIZER)
+# Sử dụng Adam optimizer và Negative Log-Likelihood (NLL) Loss
+opt_class: !name:torch.optim.Adam
+    lr: !ref <lr>
+
+# Tự động giảm Learning Rate khi Loss trên tập Valid ngừng tốt lên (Mảnh ghép hoàn hảo 1)
+lr_annealing: !new:speechbrain.nnet.schedulers.NewBobScheduler
+    initial_value: !ref <lr>
+    improvement_threshold: 0.0025
+    annealing_factor: 0.5
+    patient: 0
+
+compute_cost: !name:speechbrain.nnet.losses.nll_loss
+
+# 7. ĐÓNG GÓI MODULES ĐỂ LỚP BRAIN QUẢN LÝ TỰ ĐỘNG
+modules:
+    compute_features: !ref <compute_features>
+    embedding_model: !ref <embedding_model>
+    classifier: !ref <classifier>
