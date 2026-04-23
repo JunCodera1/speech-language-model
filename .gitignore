@@ -1,0 +1,19 @@
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.gemini/
+
+# Tập tin đa phương tiện và Data gốc siêu nặng
+*.csv
+*.zip
+*.gz
+*.tar
+*.m4a
+*.wav
+*.mp3
+*.webm
+fasfsfdf/
+
+# TUYỆT ĐỐI KHÔNG PUSH RESULTS VÌ CÁC NHÁNH PRE-TRAINED MODEL VÀOTRẠNG THÁI CKPT (TỪNG EPOCH LÊN TỚI CẢ TỶ THAM SỐ) SẼ LÀM TREO GITHUB (MAX 100MB LIMIT)
+results/
