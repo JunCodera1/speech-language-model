@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoiceAI - 5 Language Detection</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="blob-bg"></div>
+    <div class="container glass-panel">
+        <header>
+            <h1>🎤 Voice<span class="highlight">Detect</span> AI</h1>
+            <p>Speak in <span class="lang-tag">Vietnamese</span>, <span class="lang-tag">English</span>, <span
+                    class="lang-tag">Japanese</span>, <span class="lang-tag">Korean</span>, or <span
+                    class="lang-tag">Chinese</span>.</p>
+        </header>
+
+        <main>
+            <div class="mic-container">
+                <button id="record-btn" class="mic-btn">
+                    <svg viewBox="0 0 24 24" width="36" height="36" stroke="currentColor" stroke-width="2" fill="none"
+                        stroke-linecap="round" stroke-linejoin="round" class="mic-icon">
+                        <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                        <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                        <line x1="12" y1="19" x2="12" y2="23"></line>
+                        <line x1="8" y1="23" x2="16" y2="23"></line>
+                    </svg>
+                </button>
+                <div id="radar" class="radar"></div>
+            </div>
+
+            <div id="status" class="status-box">Ready to listen...</div>
+
+            <div id="result-box" class="result-box hidden">
+                <h2>Detected Language</h2>
+                <div class="lang-result" id="lang-name">--</div>
+                <div class="confidence">Confidence: <span id="conf-val">0%</span></div>
+
+                <div class="transcript-box">
+                    <h3 style="font-size: 0.9rem; opacity: 0.7; margin-bottom: 0.5rem;">Transcript</h3>
+                    <p id="transcript-text"
+                        style="font-style: italic; font-size: 1.1rem; line-height: 1.4; color: #fff;">...</p>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="app.js"></script>
+</body>
+
+</html>
