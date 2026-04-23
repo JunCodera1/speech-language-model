@@ -1,0 +1,21 @@
+# Bỏ qua thư mục rác và môi trường 
+venv/
+__pycache__/
+*.pyc
+.git/
+.ipynb_checkpoints/
+.gemini/
+
+# Tránh đẩy file Data khổng lồ làm phình to GB của Docker Image
+*.csv
+*.zip
+*.gz
+*.tar
+*.m4a
+*.wav
+*.mp3
+*.webm
+fasfsfdf/
+
+# Chỉ copy những Checkpoint tốt nhất, bỏ qua các bản lưu rác
+results/**/log.txt
