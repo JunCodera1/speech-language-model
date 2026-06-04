@@ -211,6 +211,107 @@ header p {
     opacity: 0.6;
 }
 
+/* === FILE UPLOAD DROP ZONE === */
+.divider {
+    display: flex;
+    align-items: center;
+    margin: 0.5rem 0 1rem;
+    opacity: 0.4;
+}
+
+.divider::before,
+.divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.divider span {
+    padding: 0 12px;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.drop-zone {
+    border: 2px dashed rgba(99, 102, 241, 0.4);
+    border-radius: 16px;
+    padding: 1.2rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1rem;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.drop-zone:hover,
+.drop-zone.dragover {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.1);
+    color: #a5b4fc;
+}
+
+.drop-zone .upload-icon {
+    margin-bottom: 0.4rem;
+    opacity: 0.6;
+}
+
+.drop-zone p {
+    font-size: 0.85rem;
+    margin: 0.2rem 0;
+}
+
+.drop-zone .upload-link {
+    color: #818cf8;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+.drop-hint {
+    font-size: 0.7rem !important;
+    opacity: 0.4;
+}
+
+.file-name {
+    background: rgba(99, 102, 241, 0.15);
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    color: #a5b4fc;
+    margin-bottom: 1rem;
+    text-align: left;
+    word-break: break-all;
+}
+
+/* === PROGRESS BAR === */
+.progress-container {
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #6366f1, #818cf8, #a5b4fc);
+    border-radius: 4px;
+    transition: width 0.3s ease;
+    box-shadow: 0 0 8px rgba(99, 102, 241, 0.5);
+}
+
+.progress-text {
+    font-size: 0.75rem;
+    color: #a5b4fc;
+    margin-top: 4px;
+    text-align: right;
+}
+
 .transcript-box {
     background: rgba(0, 0, 0, 0.3);
     padding: 15px;
@@ -223,4 +324,63 @@ header p {
 
 .hidden {
     display: none;
+}
+
+/* === LIVE TRANSCRIPT STREAMING === */
+.transcript-live {
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: #e2e8f0;
+    max-height: 180px;
+    overflow-y: auto;
+    scroll-behavior: smooth;
+    word-wrap: break-word;
+}
+
+.transcript-live::-webkit-scrollbar {
+    width: 4px;
+}
+
+.transcript-live::-webkit-scrollbar-thumb {
+    background: rgba(99, 102, 241, 0.4);
+    border-radius: 4px;
+}
+
+/* Con trỏ nháy */
+.cursor-blink {
+    color: #6366f1;
+    font-weight: 800;
+    animation: blink 1s steps(2) infinite;
+}
+
+@keyframes blink {
+    0% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Hiệu ứng chữ mới xuất hiện */
+.new-text-chunk {
+    animation: fadeSlideIn 0.4s ease-out;
+}
+
+@keyframes fadeSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }

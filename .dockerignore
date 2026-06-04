@@ -1,4 +1,3 @@
-# Bỏ qua thư mục rác và môi trường 
 venv/
 __pycache__/
 *.pyc
@@ -6,7 +5,8 @@ __pycache__/
 .ipynb_checkpoints/
 .gemini/
 
-# Tránh đẩy file Data khổng lồ làm phình to GB của Docker Image
+# 1. CHẶN TOÀN BỘ DATASET & FILE CSV (Khổng lồ, không cần cho Docker)
+dataset/
 *.csv
 *.zip
 *.gz
@@ -17,5 +17,29 @@ __pycache__/
 *.webm
 fasfsfdf/
 
-# Chỉ copy những Checkpoint tốt nhất, bỏ qua các bản lưu rác
+# 2. CHẶN CÁC THƯ MỤC CỦA TỪNG NGÔN NGỮ (Nếu để ở thư mục gốc)
+vi/
+en/
+ja/
+ko/
+zh/
+
+# 3. CHẶN CÁC SCRIPT TRAINING KHÔNG CẦN THIẾT
+*.ipynb
+create_csv.py
+train.py
+generate_nb.py
+quantize_model.py
+quantize_evaluate.py
+refactor_nb.py
+run_test.py
+measure_latency.py
+temp_audio_in
+
+# 4. CHẶN RÁC TRONG KẾT QUẢ TRAIN (Chỉ giữ lại Checkpoint mới nhất)
 results/**/log.txt
+results/**/env.log
+results/**/hyperparams.yaml
+results/**/train.py
+# (Tuỳ chọn: Chặn checkpoint cũ nếu bạn có nhiều Checkpoint để giảm dung lượng)
+results/lang_id_5_langs/*/save/CKPT+2026-04-23+02-07-08+00/

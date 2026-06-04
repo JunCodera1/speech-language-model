@@ -18,23 +18,21 @@
 
 ---
 
-## 🚀 Khởi chạy App Nhanh (Dành cho Người Dùng qua Docker)
-Được khuyến nghị tuyệt đối để tái tạo môi trường chuẩn, loại bỏ 100% rủi ro đụng độ thư viện âm thanh (Audio API / FFMpeg).
+## 🚀 Khởi chạy App Nhanh bằng Docker Compose (Khuyên dùng)
+Hệ thống nay đã hỗ trợ khởi chạy tự động và dễ dàng hơn bằng `docker compose`. Việc này giúp đồng bộ môi trường chuẩn, loại bỏ 100% rủi ro đụng độ thư viện âm thanh (Audio API / FFMpeg).
 
-**Bước 1: Bọc mã nguồn thành Docker Image**
+**Khởi chạy Server ở chế độ nền (Background Mode):**
 ```bash
-docker build -t voice-ai-server .
+# Lệnh này sẽ tự động build image và khởi chạy container
+docker compose up -d --build
 ```
 
-**Bước 2: Treo máy chủ vĩnh viễn với Container (GPU / CPU tuỳ ý)**
+**Dừng Server:**
 ```bash
-# Ưu tiên khai phóng sức mạnh GPU NVIDIA nếu có cài Driver CUDA 11/12+:
-docker run -d --name voice-app --gpus all -p 8000:8000 voice-ai-server
-
-# Tuy nhiên Code hoạt động ngon lành cả trên CPU Laptop thường:
-docker run -d --name voice-app -p 8000:8000 voice-ai-server
+docker compose down
 ```
-👉 Sau khi Terminal báo khởi chạy thành công, truy cập giao diện Demo Test tại trình duyệt đồ hoạ: `http://localhost:8000`
+
+👉 Sau khi Terminal báo khởi chạy thành công (Container `miraigo-ai-server` started), bạn có thể truy cập giao diện Demo Test tại trình duyệt đồ hoạ: `http://localhost:8000`
 
 ---
 

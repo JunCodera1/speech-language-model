@@ -1,0 +1,17 @@
+services:
+  miraigo-ai-model:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: miraigo-ai-server
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+    # CHÚ Ý: Nếu máy bạn có Card đồ họa NVIDIA rời, hãy bỏ comment (xóa dấu #) ở 5 dòng bên dưới để AI chạy siêu tốc bằng GPU
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]

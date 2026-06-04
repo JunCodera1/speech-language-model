@@ -1,5 +1,5 @@
 # Sử dụng base image chính hãng của PyTorch (đã bao gồm CUDA cho GPU NVIDIA, rất nhẹ và ổn định)
-FROM pytorch/pytorch:2.2.0-cuda12.1-cudnn8-runtime
+FROM pytorch/pytorch:2.4.0-cuda12.1-cudnn9-runtime
 
 # Thiết lập khu vực làm việc trong Container
 WORKDIR /app
